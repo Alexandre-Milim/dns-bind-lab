@@ -1,0 +1,24 @@
+// Example BIND configuration for recursive DNS server
+// This configuration is for educational purposes
+
+options {
+        directory "/var/cache/bind";
+
+        // Forward queries to Google DNS
+        forwarders {
+                8.8.8.8;
+        };
+
+        dnssec-validation yes;
+
+        listen-on { any; };
+        listen-on-v6 { none; };
+
+        // Allow recursion for internal network
+        allow-recursion {
+                localhost;
+                192.168.0.0/24;
+        };
+
+        allow-query { any; };
+};
