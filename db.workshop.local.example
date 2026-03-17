@@ -1,0 +1,15 @@
+$TTL 3600
+@    IN    SOA    ns1.example.local. admin.example.local. (
+    2026010101 ; Serial
+    3600 ; refresh
+    1800 ; retry
+    604800 ; expire
+    3600 ) ; ttl negative
+
+@    IN    NS    ns1.example.local.
+
+ns1         IN    A    127.0.0.1
+router      IN    A    192.168.0.1
+www         IN    A    192.168.0.10
+client      IN    A    192.168.0.20
+web         IN    CNAME   www
